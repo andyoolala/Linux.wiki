@@ -115,7 +115,7 @@ $ yum install net-snmp
 ``` diff
 $ vi /etc/snmp/snmpd.conf
 -com2sec notConfigUser  default       public
-+com2sec notConfigUser  default       winfoundry
++com2sec notConfigUser  default       other_string
 +view    all           included   .1
 -access  notConfigGroup ""      any       noauth    exact  systemview none none
 +access  notConfigGroup ""      any       noauth    exact  all none none
@@ -142,7 +142,7 @@ $ dnf install realmd sssd oddjob oddjob-mkhomedir adcli samba-common samba-commo
 
 ``` bash
 $ realm  discover
-winfoundry.com
+domain.com
   type: kerberos
   realm-name: DOMAIN.COM
   domain-name: domain.com
@@ -175,7 +175,7 @@ domains = domain.com
 config_file_version = 2
 services = nss, pam
 
-[domain/winfoundry.com]
+[domain/domain.com]
 ad_domain = domain.com
 krb5_realm = DOMAIN.COM
 + default_domain_suffix = domain.com
