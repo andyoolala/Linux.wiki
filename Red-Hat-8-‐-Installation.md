@@ -8,6 +8,7 @@ $ mkdir /mnt/rhel_iso
 $ mount -r /dev/cdrom /mnt/rhel_iso
 ```
 3. Setup repository
+```
 $ vi /etc/yum.repos.d/rhel_iso.repo
 [LocalRepo_BaseOS]
 name=LocalRepository_BaseOS
