@@ -124,3 +124,75 @@ $ vi /etc/snmp/snmpd.conf
 ```
 $ service snmpd restart
 ```
+### Nameserver settings
+
+```diff
+$ vi /etc/resolv.conf
++ search domain.com
++ nameserver XXX.XXX.XXX.XXX
+```
+
+## windows account integration
+
+1. install required package
+``` bash
+$ dnf install realmd sssd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation authselect-compat
+```
+2. discover domain
+
+``` bash
+$ realm  discover
+winfoundry.com
+  type: kerberos
+  realm-name: DOMAIN.COM
+  domain-name: domain.com
+  configured: no
+  server-software: active-directory
+  client-software: sssd
+  required-package: oddjob
+  required-package: oddjob-mkhomedir
+  required-package: sssd
+  required-package: adcli
+  required-package: samba-common-tools
+```
+
+3. setup hostname to FQDNs
+
+```bash
+ hostnamectl set-hostname ${hostname}.domain.com
+```
+
+4. join to active directory
+
+```
+realm join -U $domain_admin domain.com
+```
+
+5. edit sssd.conf
+```diff
+[sssd]
+domains = domain.com
+config_file_version = 2
+services = nss, pam
+
+[domain/winfoundry.com]
+ad_domain = domain.com
+krb5_realm = DOMAIN.COM
++ default_domain_suffix = domain.com
+realmd_tags = manages-system joined-with-adcli
+cache_credentials = True
+id_provider = ad
+krb5_store_password_if_offline = True
+default_shell = /bin/bash
+ldap_id_mapping = True
+- use_fully_qualified_names = True
++ use_fully_qualified_names = False
+fallback_homedir = /home/%u@%d
+access_provider = ad
++ simple_allow_users = domain_user
++ simple_allow_groups =
+
+```
+
+> See also ,[sssd guide](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/windows_integration_guide/index)
+
