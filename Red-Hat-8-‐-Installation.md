@@ -132,7 +132,7 @@ $ vi /etc/resolv.conf
 + nameserver XXX.XXX.XXX.XXX
 ```
 
-## windows account integration
+### windows account integration
 
 1. install required package
 ``` bash
@@ -196,3 +196,37 @@ access_provider = ad
 
 > See also ,[sssd guide](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/windows_integration_guide/index)
 
+
+### Assign privileges user to sudoers
+```
+$ vi /etc/sudoers.d/sysadmin
+Privelges_user  ALL=(ALL)       ALL
+```
+
+### Assign privileges user to sudoers
+```diff
+$ visudo
++ User_Alias ADMINS = hanchenj
++ ADMINS  ALL=(ALL)       ALL
+```
+
+### Enhance ssh security
+1. disable root login from remote
+
+```diff
+$ vi /etc/ssh/sshd_config
+- PermitRootLogin yes
++ PermitRootLogin no
+$ systemctl restart sshd
+```
+
+2. enhance encryption mechanism
+
+```diff
+$ vi /etc/sysconfig/sshd
+- #CRYPTO_POLICY=
++ CRYPTO_POLICY=
+$ vi /etc/ssh/sshd_config
++ Ciphers aes128-ctr,aes192-ctr,aes256-ctr
+$ systemctl restart sshd
+```
