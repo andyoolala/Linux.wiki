@@ -88,3 +88,39 @@ Ends:           09/16/2023
 6. check subscription status on https://www.redhat.com/
 
 Customer Portal > Subscriptions > Systems
+
+### NTP settings
+
+1. install chrony 
+```
+$>yum install chrony
+```
+2. indicate time server
+```diff
+$>vi /etc/chrony.conf
++ server XXX.XXX.XXX.XXX
+```
+
+3. take config effect
+```
+$ systemctl start chronyd
+$ chronyc -a makestep
+```
+### SNMP settings
+1. install snmp 
+```
+$ yum install net-snmp
+```
+2. change snmp default community string
+``` diff
+$ vi /etc/snmp/snmpd.conf
+-com2sec notConfigUser  default       public
++com2sec notConfigUser  default       winfoundry
++view    all           included   .1
+-access  notConfigGroup ""      any       noauth    exact  systemview none none
++access  notConfigGroup ""      any       noauth    exact  all none none
+```
+3. take config effect
+```
+$ service snmpd restart
+```
