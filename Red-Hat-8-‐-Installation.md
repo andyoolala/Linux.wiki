@@ -202,8 +202,8 @@ access_provider = ad
 $ vi /etc/sudoers.d/sysadmin
 Privelges_user  ALL=(ALL)       ALL
 ```
+or
 
-### Assign privileges user to sudoers
 ```diff
 $ visudo
 + User_Alias ADMINS = hanchenj
