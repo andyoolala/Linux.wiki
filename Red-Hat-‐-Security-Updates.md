@@ -47,8 +47,6 @@ query update detail packages and logs
 
 `yum history  info 7`
 
-`yum update --security`
-
 ## check if needs a full reboot
 
 install yum-utils
