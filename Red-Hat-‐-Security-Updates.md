@@ -25,6 +25,28 @@ check security update need to be applied on this host
 
 apply updates
 
+## check update result
+
+`yum history`
+
+```
+Updating Subscription Management repositories.
+ID     | Command line                                                                                                                                                                           | Date and time    | Action(s)      | Altered
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     8 | install yum-utils                                                                                                                                                                      | 2024-03-28 09:29 | Install        |    1
+     7 | update --security                                                                                                                                                                      | 2024-03-28 09:17 | I, O, U        |  349 EE
+     6 | install python3                                                                                                                                                                        | 2023-05-12 17:33 | Install        |    3
+     5 | -y install nfs-utils                                                                                                                                                                   | 2023-05-08 11:19 | Install        |    4  <
+     4 | install slirp4netns                                                                                                                                                                    | 2022-08-31 14:29 | Install        |    2 >
+     3 | install fuse-overlayfs                                                                                                                                                                 | 2022-08-31 14:29 | Install        |    2  <
+     2 | install net-snmp                                                                                                                                                                       | 2022-08-25 16:40 | Install        |    6 >
+     1 |                                                                                                                                                                                        | 2022-08-25 09:20 | Install        |  674 EE
+```
+
+query update detail packages and logs
+
+`yum history  info 7`
+
 `yum update --security`
 
 ## check if needs a full reboot
