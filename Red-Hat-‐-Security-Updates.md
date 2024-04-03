@@ -16,6 +16,9 @@ Status Details:
 Starts:         09/16/2023
 Ends:           09/16/2024
 ```
+
+## check if a RHEL is advisory to a RHSA
+`yum --security check-update RHSA-XXXX:XXXX`
 ## check if a RHEL is vulnerable to a specific CVE
 
 ` yum updateinfo info --cve CVE-XXXX-XXXX`
