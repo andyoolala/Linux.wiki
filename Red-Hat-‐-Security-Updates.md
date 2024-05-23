@@ -30,6 +30,7 @@ check security update need to be applied on this host
 `yum --security check-update`
 
 apply updates
+
 `yum update --security`
 
 ## check update result
