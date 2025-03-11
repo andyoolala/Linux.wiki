@@ -14,7 +14,7 @@ deb http://tw.archive.ubuntu.com/ubuntu/ jammy-updates universe
 $ vi /etc/apt/apt.conf
 Acquire::http::Proxy "http://XXX.XXX.XXX.XXX:XXXX";
 ```
-> apply proxy server "tpemispr01" ACL
+
 ### ssh 
 ```
 $ apt update
